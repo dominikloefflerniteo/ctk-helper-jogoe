@@ -1,0 +1,16 @@
+[package]
+name = "okey-desktop"
+version = "0.1.0"
+description = "Lightweight, local-only desktop companion for the Metin2 Okey helper"
+edition = "2021"
+build = "build.rs"
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+base64 = "0.22"
+jpeg-encoder = "0.6"
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2" }
+windows-capture = "=2.0.1"

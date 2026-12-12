@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Okey Desktop</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Okey Desktop</h1>
+      <p>Local window capture and Okey recommendations</p>
+    </div>
+    <span class="privacy-badge">Frames stay on this PC</span>
+  </header>
+
+  <main>
+    <section class="capture-panel panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Client window</h2>
+          <p>Choose the Metin2 client. Only that window is captured.</p>
+        </div>
+        <span id="captureStatus" class="state-label">Not capturing</span>
+      </div>
+
+      <div class="capture-controls">
+        <select id="windowList" aria-label="Window to capture">
+          <option value="">Refresh windows to choose a client</option>
+        </select>
+        <button id="refreshWindows" class="secondary-button" type="button">Refresh</button>
+        <button id="startCapture" class="primary-button" type="button">Start preview</button>
+        <button id="stopCapture" class="secondary-button" type="button" disabled>Stop</button>
+      </div>
+
+      <div class="preview-frame">
+        <canvas id="capturePreview" aria-label="Live preview of the selected window" hidden></canvas>
+        <div id="previewPlaceholder" class="preview-placeholder">
+          <strong>No live frame</strong>
+          <span>Select a window and start the local preview.</span>
+        </div>
+      </div>
+
+      <div class="privacy-note">
+        Capture uses Windows Graphics Capture, has no audio, and is throttled to
+        at most 4 updates per second. Frames are processed in memory and are not
+        recorded, written to disk, or sent over the network.
+      </div>
+    </section>
+
+    <section class="recognition-panel panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Card recognition</h2>
+          <p id="recognitionState">Waiting for a live frame.</p>
+        </div>
+        <span id="frameSize" class="muted"></span>
+      </div>
+      <div class="calibration-message">
+        <strong>Calibrate the five on-screen card positions once.</strong>
+        <p>
+          The supplied red, blue, and yellow card atlas is bundled as local
+          templates. Drag tightly around each card, left to right. Only high
+          confidence, unique matches update the solver.
+        </p>
+        <div class="calibration-controls">
+          <button id="calibrateCards" class="secondary-button" type="button" disabled>Calibrate five cards</button>
+          <span id="calibrationProgress">No layout saved</span>
+        </div>
+      </div>
+      <div id="transitionReview" class="transition-review" hidden>
+        <strong id="transitionText">Confirm the detected action.</strong>
+        <div>
+          <button id="confirmDetectedPick" class="primary-button" type="button">Picked scoring hand</button>
+          <button id="confirmDetectedDiscard" class="secondary-button" type="button">Discarded those cards</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="solver-panel panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Solver</h2>
+          <p>Recommendations use the existing Okey solver and tracked deck.</p>
+        </div>
+        <button id="resetBoard" class="secondary-button" type="button">New game / reset tracking</button>
+      </div>
+
+      <div id="board" class="board" aria-label="Okey cards on the field"></div>
+      <div id="recommendation" class="suggestion" role="status">Add the visible cards to get a recommendation.</div>
+      <div class="solver-controls">
+        <button id="useSuggestion" class="primary-button" type="button" disabled>Use suggestion</button>
+        <button id="confirmPick" class="secondary-button" type="button" disabled>Confirm selected 3</button>
+        <button id="discardSelected" class="secondary-button" type="button" disabled>Discard selected</button>
+        <button id="undo" class="secondary-button" type="button" disabled>Undo</button>
+      </div>
+      <div class="score-row">
+        <span>Score</span><strong id="score">0</strong><span id="chest">Bronze chest</span>
+        <span>Remaining cards</span><strong id="remainingCount">24</strong>
+      </div>
+
+      <div class="palette-heading">
+        <h3>Card palette</h3>
+        <span>Use only when automatic recognition is not active.</span>
+      </div>
+      <div id="cardPalette" class="palette" aria-label="24 Okey cards"></div>
+      <div class="palette-heading">
+        <h3>Scored hands</h3>
+        <span>Only confirmed picks are listed.</span>
+      </div>
+      <ul id="gameLog" class="game-log"></ul>
+    </section>
+  </main>
+
+  <footer>
+    Read-only capture only. No injection, process-memory access, hooks, input
+    simulation, game interaction, recording, or upload.
+  </footer>
+</body>
+</html>
